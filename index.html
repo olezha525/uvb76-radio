@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>УВБ-76 — приёмник 4625 кГц</title>
+<meta name="description" content="УВБ-76 («Жужжалка»): приёмник коротких волн на 4625 кГц с панорамой, S-метром и журналом радионаблюдений.">
+<meta name="theme-color" content="#141813">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23242a25'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23e9a441'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23e9a441' stroke-opacity='.35'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-power="off" data-mode="usb">
+
+<div class="room" aria-hidden="true"></div>
+
+<main class="app">
+
+  <!-- ═══════════ ПРИЁМНИК ═══════════ -->
+  <section class="receiver" aria-labelledby="rxTitle">
+    <h1 id="rxTitle" class="visually-hidden">Приёмник УВБ-76, 4625 кГц</h1>
+
+    <div class="plate">
+      <span class="screw screw--tl" aria-hidden="true"></span>
+      <span class="screw screw--tr" aria-hidden="true"></span>
+      <span class="screw screw--bl" aria-hidden="true"></span>
+      <span class="screw screw--br" aria-hidden="true"></span>
+
+      <header class="head">
+        <div class="brand">
+          <p class="brand__name"><span>УВБ</span><span class="brand__dash">-</span><span class="brand__num">76</span></p>
+          <p class="brand__sub">Коротковолновый приёмник · 4625 кГц · верхняя боковая полоса</p>
+        </div>
+
+        <div class="head__side">
+          <div class="air" id="airLamp" data-live="false">
+            <span class="air__dot" aria-hidden="true"></span>
+            <span class="air__txt">эфир</span>
+          </div>
+
+          <div class="clock">
+            <time id="clock" datetime="">--:--:--</time>
+            <span class="clock__zone">МСК</span>
+          </div>
+
+          <button class="power" id="powerBtn" type="button" aria-pressed="false">
+            <span class="power__knob" aria-hidden="true"><span class="power__dot"></span></span>
+            <span class="power__txt">приём</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="body">
+
+        <!-- шкала -->
+        <div class="dial-wrap">
+          <div class="dial">
+            <div class="dial__inner">
+              <div class="dial__band" aria-hidden="true">65 м</div>
+              <div class="dial__station" id="dialStation" aria-hidden="true">
+                <span class="dial__station-name">УВБ-76</span>
+                <span class="dial__station-tick"></span>
+              </div>
+              <div class="dial__scale" id="dialScale" aria-hidden="true"></div>
+              <div class="dial__cursor" id="dialCursor" aria-hidden="true"></div>
+              <div class="dial__glass" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="dial__readout">
+            <p class="readout">
+              <output class="readout__val" id="freqValue" for="tuneKnob">4625.00</output>
+              <span class="readout__unit">кГц</span>
+            </p>
+            <p class="readout__meta">
+              <span id="modeLabel">USB</span>
+              <span class="dot" aria-hidden="true">·</span>
+              <span id="fineLabel">подстройка 0 Гц</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- управление -->
+        <div class="controls">
+          <div class="knob-block">
+            <div class="knob" id="tuneKnob" role="slider" tabindex="0"
+                 aria-label="Настройка, килогерцы" aria-valuemin="4600" aria-valuemax="4650"
+                 aria-valuenow="4625" aria-valuetext="4625.00 килогерц">
+              <div class="knob__ring" aria-hidden="true"></div>
+              <div class="knob__body"><span class="knob__mark"></span></div>
+            </div>
+            <span class="knob-block__cap">настройка</span>
+          </div>
+
+          <div class="knob-block">
+            <div class="knob knob--small" id="volKnob" role="slider" tabindex="0"
+                 aria-label="Громкость" aria-valuemin="0" aria-valuemax="100"
+                 aria-valuenow="62" aria-valuetext="62 процента">
+              <div class="knob__ring" aria-hidden="true"></div>
+              <div class="knob__body"><span class="knob__mark"></span></div>
+            </div>
+            <span class="knob-block__cap">громкость</span>
+          </div>
+
+          <div class="mode-block">
+            <div class="mode-switch" id="modeSwitch" role="radiogroup" aria-label="Режим демодуляции">
+              <span class="mode-switch__lever" aria-hidden="true"></span>
+              <button type="button" role="radio" aria-checked="true" data-mode="usb" tabindex="0">USB</button>
+              <button type="button" role="radio" aria-checked="false" data-mode="am" tabindex="-1">AM</button>
+              <button type="button" role="radio" aria-checked="false" data-mode="lsb" tabindex="-1">LSB</button>
+            </div>
+            <span class="knob-block__cap">демодулятор</span>
+          </div>
+
+          <div class="controls__side">
+            <label class="fine" for="fineTune">
+              <span class="fine__cap">точная подстройка</span>
+              <input id="fineTune" type="range" min="-500" max="500" step="5" value="0"
+                     aria-describedby="fineLabel">
+            </label>
+            <button class="lock" id="lockBtn" type="button" data-locked="false">
+              <span class="lock__led" aria-hidden="true"></span>
+              <span class="lock__txt">захватить несущую</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- панорама -->
+        <div class="waterfall-wrap">
+          <div class="waterfall">
+            <div class="waterfall__head">
+              <span class="waterfall__title">панорама 4622,6 — 4627,4 кГц</span>
+              <span class="waterfall__state" id="wfState">ожидание</span>
+            </div>
+            <div class="waterfall__screen">
+              <canvas id="waterfall" aria-label="Водопад спектра" role="img"></canvas>
+              <div class="waterfall__glass" aria-hidden="true"></div>
+            </div>
+            <div class="waterfall__axis" id="wfAxis" aria-hidden="true"></div>
+            <div class="spectrum">
+              <canvas id="spectrum" aria-label="Текущий спектр" role="img"></canvas>
+              <span class="spectrum__cap" aria-hidden="true">спектр</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <div class="smeter">
+          <svg viewBox="0 0 220 118" class="smeter__svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="needleGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f0b95e"/>
+                <stop offset="1" stop-color="#c0552f"/>
+              </linearGradient>
+            </defs>
+            <path class="smeter__arc" d="M35.8 68.6 A84 84 0 0 1 184.2 68.6"/>
+            <g class="smeter__ticks" id="smeterTicks"></g>
+            <line class="smeter__needle" id="smeterNeedle" x1="110" y1="108" x2="110" y2="26"/>
+            <circle class="smeter__pivot" cx="110" cy="108" r="5.5"/>
+            <text class="smeter__cap" x="110" y="102" text-anchor="middle">S</text>
+          </svg>
+          <p class="smeter__read"><output id="sValue">S1</output><span id="dbmValue">-121 дБм</span></p>
+        </div>
+
+        <dl class="readouts">
+          <div class="readouts__item">
+            <dt>состояние</dt>
+            <dd id="stateText" aria-live="polite">приёмник выключен</dd>
+          </div>
+          <div class="readouts__item">
+            <dt>полоса</dt>
+            <dd id="bwText">2,7 кГц</dd>
+          </div>
+          <div class="readouts__item">
+            <dt>расстройка</dt>
+            <dd id="offText">—</dd>
+          </div>
+        </dl>
+
+        <button class="btn btn--ghost" id="toCardBtn" type="button">Записать в карточку</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ═══════════ КАРТОЧКА ═══════════ -->
+  <section class="sheet" id="formSection" aria-labelledby="formTitle">
+    <div class="section-head">
+      <h2 id="formTitle">Карточка наблюдения</h2>
+      <p class="section-head__hint">Заполняется по ходу эфира. Поля со звёздочкой обязательны.</p>
+    </div>
+
+    <form class="card" id="logForm" novalidate autocomplete="off">
+      <div class="card__head">
+        <span class="card__no">форма 4-КВ</span>
+        <span class="card__hint">журнал радионаблюдений</span>
+      </div>
+
+      <div class="card__grid">
+        <div class="field">
+          <label class="field__label" for="fOperator">Оператор <b aria-hidden="true">*</b></label>
+          <input id="fOperator" name="operator" type="text" placeholder="позывной или имя"
+                 maxlength="40" required autocomplete="name" aria-describedby="fOperatorErr">
+          <span class="field__err" id="fOperatorErr" data-err></span>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="fFreq">Частота, кГц <b aria-hidden="true">*</b></label>
+          <input id="fFreq" name="freq" type="number" inputmode="decimal" step="0.01"
+                 min="4600" max="4700" value="4625.00" required aria-describedby="fFreqErr">
+          <span class="field__err" id="fFreqErr" data-err></span>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="fType">Тип передачи</label>
+          <div class="select">
+            <select id="fType" name="type">
+              <option value="buzz" selected>Жужжание (несущая)</option>
+              <option value="voice">Голосовое сообщение</option>
+              <option value="data">Цифровой пакет</option>
+              <option value="noise">Помеха, треск</option>
+              <option value="silence">Тишина в эфире</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="fSignal">Сила сигнала <output class="field__out" id="fSignalOut">9</output></label>
+          <input id="fSignal" name="signal" type="range" min="1" max="10" step="1" value="9">
+          <div class="scale-row" aria-hidden="true"><span>1</span><span>3</span><span>5</span><span>7</span><span>9</span></div>
+        </div>
+
+        <div class="field field--wide">
+          <span class="field__label" id="modeGroupLabel">Режим</span>
+          <div class="stamps" role="radiogroup" aria-labelledby="modeGroupLabel">
+            <label class="stamp"><input type="radio" name="fmode" value="USB" checked><span>USB</span></label>
+            <label class="stamp"><input type="radio" name="fmode" value="AM"><span>AM</span></label>
+            <label class="stamp"><input type="radio" name="fmode" value="LSB"><span>LSB</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field field--wide">
+        <label class="field__label" for="fText">Что слышно</label>
+        <textarea id="fText" name="text" rows="4" maxlength="280"
+                  placeholder="Опишите передачу: позывные, цифры, помехи, громкость…"
+                  aria-describedby="fCount"></textarea>
+        <div class="field__foot">
+          <span class="field__err" data-err></span>
+          <span class="counter" id="fCount">0 / 280</span>
+        </div>
+      </div>
+
+      <div class="card__foot">
+        <label class="check">
+          <input type="checkbox" id="fAutoTime" name="autotime" checked>
+          <span class="check__box" aria-hidden="true"></span>
+          <span class="check__txt">Отметить текущее время МСК</span>
+        </label>
+
+        <div class="card__actions">
+          <button class="btn btn--quiet" type="reset" id="resetBtn">Очистить</button>
+          <button class="btn btn--primary" type="submit">Внести в журнал</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- ═══════════ ЖУРНАЛ ═══════════ -->
+  <section class="log-section" aria-labelledby="logTitle">
+    <div class="section-head">
+      <h2 id="logTitle">Журнал эфира</h2>
+      <div class="filters" id="filters" role="group" aria-label="Фильтр записей">
+        <button type="button" class="chip is-on" data-filter="all">все <span data-count="all">0</span></button>
+        <button type="button" class="chip" data-filter="voice">голос <span data-count="voice">0</span></button>
+        <button type="button" class="chip" data-filter="buzz">жужжание <span data-count="buzz">0</span></button>
+        <button type="button" class="chip" data-filter="data">цифра <span data-count="data">0</span></button>
+      </div>
+    </div>
+
+    <ol class="log" id="logList"></ol>
+
+    <div class="log-empty" id="logEmpty" hidden>
+      <p class="log-empty__title">Журнал пока пуст</p>
+      <p class="log-empty__text">Настройтесь на 4625 кГц, дождитесь передачи — и внесите первую запись в карточку выше.</p>
+    </div>
+
+    <p class="log-foot" id="logFoot" hidden>
+      <span id="logTotal">0 записей</span>
+      <button class="btn btn--quiet" type="button" id="clearLogBtn">Очистить журнал</button>
+    </p>
+  </section>
+
+  <footer class="page-foot">
+    <p>УВБ-76 · «Жужжалка» · 4625 кГц USB · <span id="footYear">2026</span></p>
+    <p class="page-foot__note">
+      Звук здесь синтезирован: реплика 25-герцового жужжания и голосовых передач.
+      Живой эфир ловится на коротких волнах — 4625 кГц, верхняя боковая полоса.
+      Послушать приёмники общего доступа:
+      <a href="http://websdr.ewi.utwente.nl:8901/?tune=4625usb" target="_blank" rel="noopener noreferrer">WebSDR Твенте</a>.
+    </p>
+  </footer>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
